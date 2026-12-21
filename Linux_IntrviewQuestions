@@ -1,0 +1,708 @@
+LINUX COMMANDS + INTERVIEW QUESTIONS
+
+A practical Linux command reference for DevOps / SRE interviews Level:
+Beginner to Intermediate | Examples use Bash
+
+IMPORTANT NOTES
+
+1.  Commands can behave differently across Linux distributions.
+2.  Be careful with destructive commands such as rm, rm -rf, mkfs, dd,
+    kill -9, chmod -R, chown -R, and commands that modify disks or
+    production systems.
+3.  Use sudo only when required. Check the target path and environment
+    before running commands.
+4.  Replace values in with your own values. Do not type the angle
+    brackets unless they are part of the actual value.
+
+CONTENTS
+
+1.  Getting help and command basics
+
+2.  Files and directories
+
+3.  File viewing and text processing
+
+4.  Searching files and content
+
+5.  Permissions and ownership
+
+6.  Users and groups
+
+7.  Processes and job control
+
+8.  System information and resource monitoring
+
+9.  Disk, filesystem, and storage
+
+10. Networking and troubleshooting
+
+11. SSH and file transfer
+
+12. Package management
+
+13. Services and logs with systemd
+
+14. Archives and compression
+
+15. Scheduling and automation
+
+16. Shell, environment, and redirection
+
+17. Useful DevOps troubleshooting commands
+
+18. Important Linux interview questions and answers
+
+19. Practical interview exercises
+
+20. Quick revision checklist
+
+21. GETTING HELP AND COMMAND BASICS
+
+    pwd Show the current working directory. whoami Show the current
+    username. id Show user ID, primary group, and supplementary groups.
+    date Show current date and time. cal Display a calendar (may require
+    a package). uname Show kernel/system name. uname -a Show detailed
+    kernel and system information. hostname Show the system hostname.
+    hostnamectl Show or manage hostname information on systemd systems.
+    clear Clear the terminal screen. history Show previously executed
+    commands. ! Run a command from history by its number. man Open the
+    manual page for a command. –help Show command help, when supported.
+    type Show whether a command is an alias, function, or executable.
+    which Show the executable path found in PATH. whereis Locate binary,
+    source, and manual files. whatis Show a one-line manual description.
+    apropos Search manual page descriptions (command is apropos).
+
+Examples: man ls ls –help type cd which ssh history
+
+2. FILES AND DIRECTORIES
+
+ls List directory contents. ls -l Long listing with permissions, owner,
+size, and date. ls -la Include hidden files. ls -lh Human-readable file
+sizes. ls -lt Sort by modification time, newest first. ls -ltr Sort by
+modification time, oldest first. pwd Print current directory. cd /path
+Change directory. cd .. Go to parent directory. cd ~ Go to home
+directory. cd - Return to previous directory. mkdir
+Create a directory. mkdir -p a/b/c Create parent directories as needed.
+rmdir
+Remove an empty directory. touch Create an empty file or update its
+timestamp. cp source dest Copy a file. cp -r source dest Copy a
+directory recursively. cp -p source dest Preserve mode, ownership where
+permitted, and timestamps. mv source dest Move or rename a
+file/directory. rm Remove a file. rm -i Ask before removing. rm -r
+Remove a directory recursively. file Identify file type. stat Show
+detailed file metadata. basename Print final filename component. dirname
+Print directory component. realpath Print absolute resolved path. ln -s
+target link Create a symbolic link. tree Display directory tree (may
+need installation). du -sh Show total size of a path. du -h –max-depth=1
+Show sizes of immediate subdirectories (GNU du). df -h Show filesystem
+free/used space.
+
+Examples: mkdir -p /tmp/demo/logs touch /tmp/demo/app.log cp app.log
+app.log.bak mv app.log app-old.log ls -lah /var/log
+
+3. FILE VIEWING AND TEXT PROCESSING
+
+cat Print file contents. cat -n Print contents with line numbers. tac
+Print file in reverse line order. less View a file page by page; press q
+to quit. more Basic page-by-page viewing. head Show first 10 lines. head
+-n 20 Show first 20 lines. tail Show last 10 lines. tail -n 100 Show
+last 100 lines. tail -f Follow new log lines. tail -F Follow a log
+across rotation/recreation (GNU tail). wc -l Count lines. wc -w Count
+words. wc -c Count bytes. nl Number lines. sort Sort lines. sort -r
+Reverse sort. sort -n Numeric sort. uniq Remove adjacent duplicate
+lines. uniq -c Count adjacent repeated lines. cut -d’,’ -f1 file Extract
+first comma-separated field. paste file1 file2 Merge corresponding
+lines. tr ‘a-z’ ‘A-Z’ Convert lowercase input to uppercase. tee Write
+input to terminal and file. split Split a file into pieces. sed
+‘s/old/new/’ Replace first match per line in stream. sed ‘s/old/new/g’
+Replace all matches per line. awk ‘{print $1}’ Print first
+whitespace-separated field. diff file1 file2 Compare files line by line.
+comm file1 file2 Compare sorted files. strings Show printable strings in
+a binary file.
+
+Examples: head -n 20 /var/log/syslog tail -f /var/log/syslog wc -l
+access.log sort names.txt | uniq -c sed ‘s/error/ERROR/g’ app.log awk
+‘{print $1, $3}’ access.log
+
+4. SEARCHING FILES AND CONTENT
+
+find -name ‘’ Find by filename. find . -type f Find regular files. find
+. -type d Find directories. find /var/log -type f -name ‘.log’ Find log
+files. find . -type f -mtime -1 Files modified in the last day. find .
+-type f -size +100M Files larger than 100 MB. find . -type f -empty Find
+empty files. find . -type f -name ’.tmp’ -delete Delete matching files
+(check first!). grep ‘text’ Search for text. grep -i ‘text’
+Case-insensitive search. grep -n ‘text’ Include line numbers. grep -r
+‘text’
+Search recursively. grep -v ‘text’ Show lines not matching. grep -E
+‘a|b’ Extended regular expression. grep -C 3 ‘error’ Show 3 lines before
+and after match. grep -l ‘text’ *.log Print matching filenames. grep -w
+‘word’ Match whole word. locate Search indexed filenames (if installed).
+updatedb Update locate database (often requires sudo).
+
+Examples: find /var/log -type f -name ’*.log’ grep -rin ‘connection
+refused’ /var/log find /tmp -type f -size +500M -print
+
+5. PERMISSIONS AND OWNERSHIP
+
+ls -l Display permissions and ownership. chmod 755 script.sh Owner rwx,
+group rx, others rx. chmod 644 file.txt Owner rw, group r, others r.
+chmod +x script.sh Add execute permission. chmod u+x file Add execute
+permission for owner. chmod g-w file Remove group write permission.
+chmod -R 755
+Apply recursively (use caution). chown user file Change owner. chown
+user:group file Change owner and group. chgrp group file Change group.
+umask Display default permission mask. getfacl Display ACL permissions
+(if available). setfacl -m u:user:rwx Add an ACL entry (if available).
+
+Permission numbers: r = 4, w = 2, x = 1 7 = rwx, 6 = rw-, 5 = r-x, 4 =
+r– 755 = rwxr-xr-x 644 = rw-r–r–
+
+Special permissions: setuid: executable runs with file owner’s effective
+identity. setgid: executable runs with file group’s effective identity;
+on directories, new files commonly inherit the directory group. sticky
+bit: on shared directories, users generally remove only their own files.
+Examples: chmod 4755 file, chmod 2755 directory, chmod 1777 directory.
+Understand the security implications before applying special bits.
+
+6. USERS AND GROUPS
+
+whoami Current user. id User and group IDs. who Users currently logged
+in. w Logged-in users and their activity. last Login history. getent
+passwd Query user account database. getent group Query group database.
+groups Show current user’s groups. sudo Run a command with elevated
+privileges if authorized. su - Switch user with a login shell. useradd
+Create a user (distribution/options vary). adduser Friendly user
+creation tool on some distributions. usermod -aG group user Add user to
+supplementary group. passwd Set/change user’s password. userdel Delete a
+user. userdel -r Delete user and home directory (destructive). groupadd
+Create a group. groupdel Delete a group. chage -l Show password aging
+information. visudo Safely edit sudoers configuration.
+
+Important files: /etc/passwd Account information (not password hashes on
+modern systems). /etc/shadow Password hashes and aging data; restricted
+access. /etc/group Group definitions. /etc/sudoers Sudo policy; edit
+using visudo.
+
+7. PROCESSES AND JOB CONTROL
+
+ps Show processes for current terminal. ps aux Show processes for all
+users. ps -ef Full process listing. top Interactive process monitor.
+htop Improved process monitor (if installed). pgrep Find process IDs by
+name. pidof Find process ID(s) for a program. pstree Display process
+tree. kill Send default SIGTERM signal. kill -15 Request graceful
+termination. kill -9 Force kill; use only when necessary. pkill Signal
+processes matching a name. killall Signal processes by exact process
+name (implementation varies). nice -n 10 command Start command with a
+niceness value. renice 5 -p Change process priority. jobs List jobs in
+current shell. bg Resume suspended job in background. fg Bring job to
+foreground. nohup command & Run command immune to hangup, commonly with
+output redirected. command & Start a command in background. wait Wait
+for background jobs. lsof -p Show files opened by a process. lsof -i
+:8080 Show process using port 8080 (if installed). strace -p Trace
+system calls (if installed; may need privileges).
+
+Signals: SIGTERM (15): asks a process to terminate cleanly. SIGKILL (9):
+kernel forcibly terminates; process cannot handle/ignore it. SIGHUP (1):
+hangup; some daemons reload configuration on this signal. SIGINT (2):
+usually generated by Ctrl+C.
+
+8. SYSTEM INFORMATION AND RESOURCE MONITORING
+
+uname -a Kernel and system details. cat /etc/os-release Distribution
+information. hostnamectl Host and OS information on systemd systems.
+uptime Uptime and load averages. free -h RAM and swap usage. vmstat 1
+Virtual memory/system statistics every second. iostat -xz 1 CPU and disk
+I/O stats (sysstat package). mpstat -P ALL 1 Per-CPU utilization
+(sysstat package). sar -u 1 5 CPU history/sample (sysstat package).
+lscpu CPU architecture and details. lsmem Memory block information (if
+available). lsblk List block devices. lspci List PCI devices. lsusb List
+USB devices. dmesg -T Kernel messages with readable timestamps (where
+supported). journalctl -k Kernel journal messages. uptime Load averages
+and uptime. watch -n 2 free -h Repeat a command every 2 seconds. watch
+-n 2 df -h Monitor disk usage.
+
+Useful checks: free -h df -h top ps aux –sort=-%mem | head ps aux
+–sort=-%cpu | head dmesg -T | tail -50
+
+9. DISK, FILESYSTEM, AND STORAGE
+
+df -h Filesystem capacity in human-readable units. df -i Inode usage. du
+-sh Total directory/file size. du -ah Show file and directory sizes. du
+-xhd1 / Top-level usage on one filesystem (GNU du). lsblk -f Block
+devices with filesystem information. blkid Show block device UUID/type.
+mount Show mounted filesystems. findmnt Show mount tree. mount
+Mount a filesystem (requires care/privileges). umount
+Unmount a filesystem. fdisk -l List partition tables (read-only
+listing). parted -l List partition information. fsck Filesystem check
+tool; use only with correct procedure. mkfs Create a filesystem;
+DESTROYS existing filesystem data. swapon –show Show swap devices/files.
+free -h Show RAM and swap. sync Flush filesystem buffers. fuser -vm Show
+processes using a mount point.
+
+Never run mkfs, partitioning, or filesystem repair commands on
+production storage without an approved plan, verified device identity,
+and backup.
+
+10. NETWORKING AND TROUBLESHOOTING
+
+ip addr Show IP addresses. ip a Short form of ip addr. ip link Show
+network interfaces. ip route Show routing table. ip route get Show route
+selected for a destination. ping Test reachability/latency using ICMP.
+traceroute Trace network path (if installed). tracepath Trace path and
+discover path MTU (if installed). ss -tulnp Show listening TCP/UDP
+sockets and process info. ss -tan Show TCP sockets. netstat -tulnp Older
+socket listing tool (net-tools package). curl -I Fetch response headers.
+curl -v Verbose HTTP/TLS troubleshooting. curl -k Skip TLS certificate
+verification (testing only; unsafe). wget Download a file. dig DNS
+lookup. nslookup DNS lookup. host DNS lookup. resolvectl status DNS
+resolver status on systemd-resolved systems. nc -vz host port Test TCP
+connectivity (netcat). telnet host port Test TCP connection (if
+installed; not secure for login). tcpdump -i any Capture packets
+(requires privileges; use carefully). ethtool NIC details (if
+installed). hostname -I Show configured IP addresses (Linux
+implementation). arp -n Show ARP cache (older tool). ip neigh Show
+neighbor/ARP table.
+
+Examples: ip a ip route ss -tulnp curl -v https://example.com dig
+example.com nc -vz 10.0.0.5 443
+
+Network troubleshooting order: 1. Check interface and IP: ip addr 2.
+Check route: ip route 3. Check DNS: dig example.com 4. Check
+reachability: ping (ICMP may be blocked) 5. Check port: nc -vz 6. Check
+application response: curl -v 7. Check local firewall, security groups,
+proxy, and server logs.
+
+11. SSH AND FILE TRANSFER
+
+ssh user@host Connect to remote host. ssh -i key.pem user@host Connect
+using a private key. ssh -p 2222 user@host Connect on a custom port. ssh
+-v user@host Verbose SSH troubleshooting. ssh-keygen -t ed25519 Generate
+an Ed25519 key pair. ssh-keygen -lf key.pub Display public key
+fingerprint. ssh-copy-id user@host Install public key for login (if
+available). scp file user@host:/path/ Copy file to remote host. scp
+user@host:/path/file . Copy file from remote host. scp -r dir
+user@host:/path/ Copy directory recursively. sftp user@host Interactive
+secure file transfer. rsync -av source/ dest/ Synchronize files locally.
+rsync -av -e ssh dir/ user@host:/path/ Sync over SSH.
+
+SSH key notes: ~/.ssh/id_ed25519 Private key: keep secret.
+~/.ssh/id_ed25519.pub Public key: safe to add to authorized_keys.
+~/.ssh/authorized_keys Public keys allowed to log in to an account.
+chmod 700 ~/.ssh chmod 600 ~/.ssh/authorized_keys chmod 600
+~/.ssh/id_ed25519 Never share or upload your private key.
+
+12. PACKAGE MANAGEMENT
+
+Debian/Ubuntu: sudo apt update sudo apt upgrade sudo apt install sudo
+apt remove sudo apt purge apt search dpkg -l dpkg -L
+
+RHEL/Rocky/AlmaLinux/Fedora (tool depends on version): sudo dnf
+check-update sudo dnf install sudo dnf update sudo dnf remove dnf search
+rpm -qa rpm -qi rpm -ql
+
+13. SERVICES AND LOGS WITH SYSTEMD
+
+systemctl status Check service status. sudo systemctl start Start
+service. sudo systemctl stop Stop service. sudo systemctl restart
+Restart service. sudo systemctl reload Reload configuration if
+supported. sudo systemctl enable Enable at boot. sudo systemctl disable
+Disable at boot. systemctl is-active Check whether active. systemctl
+is-enabled Check boot enablement. systemctl list-units –type=service
+List loaded services. systemctl list-unit-files –type=service List
+service unit files. journalctl -u Logs for a service. journalctl -u -f
+Follow service logs. journalctl -u –since today Today’s service logs.
+journalctl -p err Error-priority logs. journalctl -xe Recent journal
+details. journalctl –disk-usage Journal disk usage. sudo journalctl
+–vacuum-time=7d Remove journal entries older than 7 days (only with an
+approved retention policy).
+
+Traditional log locations vary: /var/log/syslog Debian/Ubuntu (often).
+/var/log/messages RHEL-like systems (often). /var/log/auth.log
+Debian/Ubuntu authentication log (often). /var/log/secure RHEL-like
+authentication log (often). Use journalctl where systemd journal is
+used.
+
+14. ARCHIVES AND COMPRESSION
+
+tar -cvf archive.tar dir/ Create tar archive. tar -xvf archive.tar
+Extract tar archive. tar -czvf archive.tar.gz dir/ Create
+gzip-compressed tar. tar -xzvf archive.tar.gz Extract gzip tar. tar
+-cjvf archive.tar.bz2 dir/ Create bzip2 tar. tar -xjvf archive.tar.bz2
+Extract bzip2 tar. tar -tf archive.tar List archive contents. gzip file
+Compress file to .gz. gunzip file.gz Decompress gzip file. zip -r
+archive.zip dir/ Create ZIP archive (if installed). unzip archive.zip
+Extract ZIP archive. zcat file.gz Print gzip-compressed text. zgrep
+‘error’ file.gz Search compressed log.
+
+15. SCHEDULING AND AUTOMATION
+
+crontab -l List current user’s cron jobs. crontab -e Edit current user’s
+cron jobs. crontab -r Remove current user’s crontab (destructive). at
+Schedule a one-time command (if atd installed). atq List pending at
+jobs. systemctl list-timers List systemd timers. sleep 10 Wait 10
+seconds. watch -n 5 command Repeat command every 5 seconds.
+
+Cron format: minute hour day-of-month month day-of-week
+command * * * * * command Every minute 0 2 * * * command Every day at
+02:00 /5  * * * command Every 5 minutes 0 9 * * 1 command Every Monday
+at 09:00
+
+Cron uses the machine’s configured timezone and a limited environment.
+Use absolute paths and redirect output/logs where appropriate.
+
+16. SHELL, ENVIRONMENT, AND REDIRECTION
+
+echo “text” Print text. printf “Hello” Formatted output. env Display
+environment variables. printenv PATH Display PATH. export NAME=value Set
+environment variable for child processes. unset NAME Remove shell
+variable/environment variable. which bash Find Bash executable. bash
+Start Bash. sh script.sh Run script with sh. bash script.sh Run script
+with Bash. chmod +x script.sh Make script executable. ./script.sh Run
+executable script from current directory. source file Run file in
+current shell. . file Same as source in POSIX-style shells. alias ll=‘ls
+-lah’ Create an alias for current shell session. unalias ll Remove
+alias. read -p “Name:” name Read user input in Bash. history Show
+command history. set -e In Bash, exit on an unhandled failing simple
+command (under documented exceptions; not a complete safety net). set -u
+Treat unset variables as errors in many expansions. set -o pipefail
+Pipeline returns failure if a command in it fails.
+
+Redirection and pipes: command > file Write stdout, overwrite file.
+command >> file Append stdout. command 2> file Write stderr. command 2>>
+file Append stderr. command > file 2>&1 Redirect stdout and stderr to
+same file. command 2>&1 | tee log.txt Send stdout+stderr through tee.
+command < file Read stdin from file. command1 | command2 Pass stdout of
+command1 to command2. command1 && command2 Run second only if first
+succeeds. command1 || command2 Run second if first fails. command ;
+command Run commands sequentially regardless of prior status. command &
+Run in background. $? Exit status of last command (0 usually means
+success). $$ Current shell PID. $! PID of most recent background job.
+
+17. USEFUL DEVOPS TROUBLESHOOTING COMMANDS
+
+Check CPU-heavy processes: ps aux –sort=-%cpu | head -10 top
+
+Check memory-heavy processes: ps aux –sort=-%mem | head -10 free -h
+
+Check disk and inode pressure: df -h df -i du -xhd1 /var 2>/dev/null |
+sort -h
+
+Check a service: systemctl status journalctl -u –since “30 minutes ago”
+ss -tulnp
+
+Check a port: ss -lntp | grep ‘:8080’ nc -vz 8080 curl -v
+http://:8080/health
+
+Check logs: grep -iE ‘error|fail|exception|timeout’ app.log | tail -100
+tail -F app.log journalctl -u -f
+
+Check process and open files: pgrep -a lsof -p lsof -i :8080
+
+Check DNS and network: dig getent hosts ip route get nc -vz curl -v
+
+Check recent system/kernel messages: dmesg -T | tail -100 journalctl -p
+warning –since today
+
+Find large files: find /var -xdev -type f -size +500M -printf ‘%s %p’
+2>/dev/null | sort -n
+
+Check a failed systemd service: systemctl –failed systemctl status
+journalctl -u -b –no-pager
+
+18. IMPORTANT LINUX INTERVIEW QUESTIONS AND ANSWERS
+
+Q1. What is Linux? A. Linux is an open-source, Unix-like operating
+system kernel. Linux distributions combine the kernel with system
+utilities, libraries, package managers, and applications to provide a
+complete operating system.
+
+Q2. What is the difference between Linux and Unix? A. Unix refers to a
+family of operating systems and standards, many of which are
+proprietary. Linux is an open-source Unix-like kernel and ecosystem.
+Linux is not simply another name for Unix.
+
+Q3. What is a Linux distribution? A. A distribution packages the Linux
+kernel with user-space tools, libraries, installers, repositories, and
+defaults. Examples include Ubuntu, Debian, RHEL, Rocky Linux, and
+Fedora.
+
+Q4. What is the kernel? A. The kernel is the core of the operating
+system. It manages processes, memory, devices, filesystems, networking,
+and system calls.
+
+Q5. What is a shell? A. A shell is a command interpreter that accepts
+commands and runs programs. Bash, Zsh, and Dash are examples.
+
+Q6. What is the difference between CLI and GUI? A. CLI is a text-based
+interface controlled through commands. GUI uses graphical elements such
+as windows, icons, and menus.
+
+Q7. What is the difference between absolute and relative paths? A. An
+absolute path starts from the filesystem root, such as /etc/hosts. A
+relative path is interpreted from the current directory, such as
+../logs.
+
+Q8. What are hidden files? A. In Linux, filenames beginning with a dot
+are hidden by default in normal ls output. Use ls -a to display them.
+
+Q9. Explain Linux file permissions. A. Permissions are defined for
+owner, group, and others. Each class can have read (r), write (w), and
+execute (x) permissions. Numeric values are 4, 2, and 1 respectively.
+
+Q10. What does chmod 755 mean? A. Owner has read, write, execute; group
+and others have read and execute. The symbolic form is rwxr-xr-x.
+
+Q11. What does chmod 644 mean? A. Owner has read/write; group and others
+have read-only access. It is common for ordinary text/configuration
+files, depending on the application.
+
+Q12. What is the difference between chmod and chown? A. chmod changes
+permission bits. chown changes file owner and optionally group.
+
+Q13. What is the difference between hard link and symbolic link? A. A
+hard link is another directory entry for the same inode and generally
+cannot cross filesystems. A symbolic link is a separate file containing
+a path reference and can point across filesystems or to a missing
+target.
+
+Q14. What is an inode? A. An inode stores file metadata such as type,
+permissions, owner, size, and pointers to data blocks. A filename maps
+to an inode through a directory.
+
+Q15. What is the difference between df and du? A. df reports
+filesystem-level space usage. du estimates space used by files and
+directories. Deleted-but-open files can cause df and du to differ.
+
+Q16. What is an inode exhaustion issue? A. A filesystem can run out of
+available inodes even when free disk space remains. Check with df -i.
+Many small files can consume inodes.
+
+Q17. What is the difference between ps and top? A. ps provides a process
+snapshot. top provides a continuously refreshed, interactive view of
+processes and system resource usage.
+
+Q18. What is a process? A. A process is a running instance of a program
+with its own process ID and execution context.
+
+Q19. What is a daemon? A. A daemon is a background process that provides
+a service, often independently of an interactive user session.
+
+Q20. What is the difference between kill and kill -9? A. kill normally
+sends SIGTERM, requesting graceful shutdown. kill -9 sends SIGKILL,
+which cannot be caught or ignored and prevents cleanup.
+
+Q21. What is a zombie process? A. A zombie is a process that has exited
+but whose parent has not yet collected its exit status. It appears as Z
+in process state listings.
+
+Q22. What is an orphan process? A. An orphan is a running process whose
+original parent has exited. It is adopted by a reaper process, commonly
+PID 1 or a designated subreaper.
+
+Q23. What is load average? A. Load average is the average number of
+tasks runnable or in uninterruptible sleep over 1, 5, and 15 minutes on
+Linux. Interpret it relative to CPU count and workload; it is not the
+same as CPU percentage.
+
+Q24. How do you check memory usage? A. Use free -h, top/htop, vmstat,
+and process-level tools such as ps.
+
+Q25. How do you check CPU usage? A. Use top/htop, mpstat, vmstat, or ps
+sorted by CPU. Check whether the load is caused by CPU-bound work or
+tasks waiting on I/O.
+
+Q26. How do you check disk usage? A. Use df -h for filesystem capacity,
+df -i for inode usage, and du to identify large directories and files.
+
+Q27. What is swap? A. Swap is disk-backed space that can hold memory
+pages when RAM is under pressure. Heavy swapping can significantly
+reduce performance.
+
+Q28. What is the difference between RAM and swap? A. RAM is physical
+memory and is much faster. Swap uses storage as backing for memory pages
+and is much slower.
+
+Q29. What is a mount point? A. A mount point is a directory where a
+filesystem is attached into the Linux directory tree.
+
+Q30. What is /etc/fstab? A. It defines filesystems and mount options
+intended to be mounted at boot or through mount -a. Incorrect entries
+can cause boot or mount problems.
+
+Q31. What is the difference between TCP and UDP? A. TCP is
+connection-oriented and provides ordered, reliable byte-stream delivery.
+UDP is connectionless and does not guarantee delivery or ordering.
+
+Q32. What is DNS? A. DNS maps names such as example.com to records
+including IP addresses and other service information.
+
+Q33. How do you check DNS resolution? A. Use dig, nslookup, host, or
+getent hosts.
+
+Q34. How do you check which process is listening on a port? A. Use sudo
+ss -tulnp or sudo lsof -i :.
+
+Q35. How do you troubleshoot a port connectivity issue? A. Check the
+service is running and listening, verify the local firewall and cloud
+security rules, test with nc or curl, and inspect routes, DNS, and logs.
+
+Q36. What is SSH? A. SSH is a protocol for secure remote login and
+command execution, commonly using public-key or password authentication.
+
+Q37. What is the difference between a public key and private key? A. The
+private key must remain secret on the client. The public key can be
+installed on the server in the user’s authorized_keys file.
+
+Q38. What is the purpose of ~/.ssh/authorized_keys? A. It contains
+public keys that are permitted to authenticate to that account.
+
+Q39. What is cron? A. Cron is a time-based job scheduler. User crontabs
+define commands to run at specified minute, hour, day, month, and
+weekday values.
+
+Q40. What is the difference between apt and yum/dnf? A. apt is commonly
+used on Debian/Ubuntu systems. yum/dnf are used in RPM-based
+distributions such as RHEL-family systems. They manage packages and
+dependencies from repositories.
+
+Q41. What is systemd? A. systemd is an init and service-management
+system used by many Linux distributions. systemctl manages units and
+journalctl reads the journal.
+
+Q42. How do you check service logs? A. Use journalctl -u , optionally
+with -f, –since, or -b.
+
+Q43. What is the difference between stdout and stderr? A. stdout is file
+descriptor 1 for normal output. stderr is file descriptor 2 for
+error/diagnostic output. They can be redirected separately.
+
+Q44. What does a pipe do? A. The pipe operator | sends stdout from one
+command to stdin of another.
+
+Q45. What is the difference between > and >>? A. > overwrites or creates
+a file. >> appends to a file.
+
+Q46. What does $? represent? A. It contains the exit status of the most
+recently executed command. By convention, 0 means success and nonzero
+usually indicates failure.
+
+Q47. What is the difference between grep, sed, and awk? A. grep searches
+for matching lines. sed is a stream editor commonly used for
+substitutions and line transformations. awk processes structured text
+and fields.
+
+Q48. What is the difference between cat and less? A. cat prints file
+content directly. less provides scrollable, searchable, page-by-page
+viewing and is better for large files.
+
+Q49. How do you follow a live log? A. Use tail -f or tail -F. For
+systemd services, use journalctl -u service -f.
+
+Q50. How do you find files modified in the last 24 hours? A. Use find
+/path -type f -mtime -1. For more precise time windows, use -mmin or
+-newermt where supported.
+
+Q51. What is the difference between hard reboot and graceful reboot? A.
+A graceful reboot asks services to stop and filesystems to sync/unmount.
+A forced reset may interrupt writes and risk data corruption.
+
+Q52. What is the purpose of /proc? A. /proc is a virtual filesystem
+exposing process and kernel information, such as /proc/cpuinfo,
+/proc/meminfo, and per-process directories.
+
+Q53. What is the purpose of /var/log? A. It commonly stores system,
+service, and application logs. Exact log files depend on distribution
+and logging configuration.
+
+Q54. What is the difference between a package and a process? A. A
+package is an installed software unit managed by a package manager. A
+process is a running instance of a program.
+
+Q55. How do you identify a failed service? A. Run systemctl –failed,
+then systemctl status and journalctl -u to inspect the cause.
+
+Q56. How do you investigate a server that is slow? A. Check uptime/load,
+CPU, memory, swap, disk capacity/inodes, disk I/O, network, process
+list, service health, and logs. Compare metrics with a known baseline
+and recent changes.
+
+Q57. How do you investigate a full disk? A. Run df -h and df -i,
+identify the affected mount, use du/find to locate large files, check
+deleted-open files with lsof +L1, and apply approved cleanup or
+log-retention procedures.
+
+Q58. Why can df show more usage than du? A. Deleted files may still be
+held open by processes, files may be hidden under mount points, or
+filesystem metadata/reserved blocks may account for space.
+
+Q59. What is a file descriptor? A. It is a process-level integer handle
+referring to an open file, socket, pipe, or other I/O resource.
+
+Q60. What is the difference between a soft link and hard link? A. Soft
+link is another term for symbolic link. It points to a pathname; a hard
+link points to the same inode.
+
+19. PRACTICAL INTERVIEW EXERCISES
+
+1.  Find the 10 largest files under /var: sudo find /var -type f -printf
+    ‘%s %p’ 2>/dev/null | sort -nr | head -10
+
+2.  Find the top 10 memory-consuming processes: ps aux –sort=-%mem |
+    head -11
+
+3.  Find the top 10 CPU-consuming processes: ps aux –sort=-%cpu | head
+    -11
+
+4.  Search error messages in a log: grep -inE ‘error|failed|exception’
+    app.log
+
+5.  Count HTTP 500 responses in an access log (adjust field/format as
+    needed): grep ’ 500 ’ access.log | wc -l
+
+6.  Find files larger than 1 GB: find / -xdev -type f -size +1G -print
+    2>/dev/null
+
+7.  Check whether port 443 is listening: sudo ss -lntp | grep ‘:443’
+
+8.  Check whether a remote port is reachable: nc -vz example.com 443
+
+9.  Follow a service log: sudo journalctl -u nginx -f
+
+10. Check filesystem and inode capacity: df -h df -i
+
+11. Find files changed in the last 60 minutes: find /path -type f -mmin
+    -60
+
+12. Show unique IP addresses in a typical access log (field 1): awk
+    ‘{print $1}’ access.log | sort | uniq -c | sort -nr | head
+
+13. Compare two configuration files: diff -u old.conf new.conf
+
+14. Check a process and its open files: pgrep -a nginx sudo lsof -p
+
+15. Check the route to a destination: ip route get 8.8.8.8
+
+16. QUICK REVISION CHECKLIST
+
+    Be able to explain and demonstrate: [ ] pwd, ls, cd, mkdir, touch,
+    cp, mv, rm [ ] cat, less, head, tail, grep, find, awk, sed, sort,
+    uniq, wc [ ] chmod, chown, umask, users, groups, sudo [ ] ps, top,
+    kill, jobs, nice, process states [ ] uptime, free, vmstat, df, du,
+    lsblk [ ] ip, ss, ping, curl, dig, nc, traceroute [ ] ssh,
+    ssh-keygen, scp, rsync [ ] apt/dnf, systemctl, journalctl [ ] tar,
+    gzip, cron, environment variables [ ] pipes, redirection, exit
+    codes, shell scripting basics [ ] troubleshoot high CPU, high
+    memory, full disk, failed service, DNS failure, and connection
+    refused
+
+INTERVIEW PREPARATION TIP
+
+Do not only memorize command names. For each command, practice: 1. What
+problem does it solve? 2. What are its most useful options? 3. What
+output should you expect? 4. What would you check next if it fails? 5.
+What risks exist when running it on a production server?
+
+For an SRE/DevOps interview, focus especially on process
+troubleshooting, system resource analysis, permissions, networking, SSH,
+systemd, logs, disk space, and shell pipelines.
