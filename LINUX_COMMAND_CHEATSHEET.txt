@@ -1,0 +1,371 @@
+LINUX COMMANDS - SIMPLE GUIDE
+Short explanations and easy examples for beginners
+
+Note: Commands are usually typed in the Terminal. Replace example names and paths with your own.
+
+1. pwd
+Use: Shows the folder you are currently in.
+Example:
+pwd: Shows your current location.
+
+2. ls
+Use: Lists files and folders.
+Example:
+ls: Shows what is inside this folder.
+
+3. ls -l
+Use: Shows files with details such as permissions, owner, size and date.
+Example:
+ls -l: Shows a detailed list.
+
+4. ls -a
+Use: Shows hidden files too.
+Example:
+ls -a: Shows normal and hidden files.
+
+5. cd
+Use: Changes the current folder.
+Example:
+cd Documents: Opens the Documents folder.
+
+6. cd ..
+Use: Moves one folder back.
+Example:
+cd ..: Goes to the parent folder.
+
+7. cd ~
+Use: Goes to your home folder.
+Example:
+cd ~: Takes you to your personal folder.
+
+8. mkdir
+Use: Creates a new folder.
+Example:
+mkdir practice: Makes a folder named practice.
+
+9. touch
+Use: Creates an empty file or updates its timestamp.
+Example:
+touch notes.txt: Creates an empty notes file.
+
+10. cat
+Use: Displays file content.
+Example:
+cat notes.txt: Reads the file on the screen.
+
+11. less
+Use: Opens long text one screen at a time.
+Example:
+less /var/log/syslog: Lets you read a large file comfortably. Press q to quit.
+
+12. head
+Use: Shows the first 10 lines by default.
+Example:
+head notes.txt: Shows the beginning of a file.
+
+13. tail
+Use: Shows the last 10 lines by default.
+Example:
+tail notes.txt: Shows the end of a file.
+
+14. tail -f
+Use: Follows new lines added to a file.
+Example:
+tail -f app.log: Watches a log live. Press Ctrl+C to stop.
+
+15. cp
+Use: Copies files or folders.
+Example:
+cp notes.txt notes-backup.txt: Makes a copy of the file.
+
+16. mv
+Use: Moves or renames files and folders.
+Example:
+mv old.txt new.txt: Renames old.txt to new.txt.
+
+17. rm
+Use: Deletes a file.
+Example:
+rm old.txt: Removes the file. Be careful; deletion may be permanent.
+
+18. rmdir
+Use: Removes an empty folder.
+Example:
+rmdir empty-folder: Deletes a folder only if it is empty.
+
+19. rm -r
+Use: Removes a folder and its contents recursively.
+Example:
+rm -r old-folder: Deletes the folder and everything inside. Check carefully first.
+
+20. clear
+Use: Clears the terminal screen.
+Example:
+clear: Cleans the screen.
+
+21. echo
+Use: Prints text or writes text to a file.
+Example:
+echo "Hello Linux": Displays Hello Linux.
+
+22. >
+Use: Writes output to a file, replacing existing content.
+Example:
+echo "Hello" > greeting.txt: Creates the file or replaces what was inside.
+
+23. >>
+Use: Adds output to the end of a file.
+Example:
+echo "Welcome" >> greeting.txt: Adds a new line without removing old content.
+
+24. grep
+Use: Searches for text inside files or command output.
+Example:
+grep "error" app.log: Finds lines containing the word error.
+
+25. find
+Use: Searches for files and folders.
+Example:
+find . -name "notes.txt": Looks for notes.txt from the current folder down.
+
+26. sort
+Use: Sorts lines alphabetically.
+Example:
+sort names.txt: Puts names in order.
+
+27. wc
+Use: Counts lines, words and bytes.
+Example:
+wc -l notes.txt: Counts the number of lines.
+
+28. whoami
+Use: Shows the current username.
+Example:
+whoami: Tells you which user you are logged in as.
+
+29. id
+Use: Shows user ID and group IDs.
+Example:
+id: Shows your user and group details.
+
+30. who
+Use: Shows users currently logged in.
+Example:
+who: Shows who is logged in.
+
+31. date
+Use: Shows current date and time.
+Example:
+date: Displays today's date and time.
+
+32. cal
+Use: Displays a calendar (if installed).
+Example:
+cal: Shows the current month's calendar.
+
+33. history
+Use: Shows previously run commands.
+Example:
+history: Shows commands you used earlier.
+
+34. man
+Use: Opens the manual for a command.
+Example:
+man ls: Shows help for ls. Press q to quit.
+
+35. chmod
+Use: Changes file permissions.
+Example:
+chmod 755 script.sh: Gives the owner full access and others read/run access.
+
+36. chown
+Use: Changes file owner and group.
+Example:
+sudo chown rahul:rahul notes.txt: Changes who owns the file. Requires suitable permission.
+
+37. sudo
+Use: Runs a command with administrator privileges.
+Example:
+sudo apt update: Runs the command with admin permission. Use carefully.
+
+38. ps
+Use: Shows running processes.
+Example:
+ps aux: Shows programs currently running.
+
+39. top
+Use: Shows live CPU and memory usage.
+Example:
+top: Shows which programs are using system resources. Press q to quit.
+
+40. free
+Use: Shows memory usage.
+Example:
+free -h: Shows RAM usage in an easy-to-read format.
+
+41. df
+Use: Shows disk space on filesystems.
+Example:
+df -h: Shows how much disk space is used and available.
+
+42. du
+Use: Shows file or folder size.
+Example:
+du -sh Downloads: Shows the total size of Downloads.
+
+43. uptime
+Use: Shows how long the system has been running and load averages.
+Example:
+uptime: Shows system running time and load.
+
+44. uname
+Use: Shows system information.
+Example:
+uname -a: Shows Linux and machine details.
+
+45. hostname
+Use: Shows the computer/server name.
+Example:
+hostname: Tells you the server's name.
+
+46. ip
+Use: Shows or manages network information.
+Example:
+ip addr: Shows network interfaces and IP addresses.
+
+47. ping
+Use: Tests network reachability.
+Example:
+ping -c 4 google.com: Checks whether your machine can reach a website.
+
+48. curl
+Use: Sends web requests or downloads data.
+Example:
+curl -I https://example.com: Checks the website's response headers.
+
+49. wget
+Use: Downloads files from the internet.
+Example:
+wget https://example.com/file.zip: Downloads a file from a link.
+
+50. ssh
+Use: Connects securely to another Linux machine.
+Example:
+ssh user@192.0.2.10: Logs in to a remote server. Replace with the real username and IP.
+
+51. scp
+Use: Copies files securely between machines.
+Example:
+scp notes.txt user@192.0.2.10:/home/user/: Sends notes.txt to the remote server.
+
+52. tar
+Use: Creates or extracts archive files.
+Example:
+tar -czf backup.tar.gz my-folder/: Packs a folder into a compressed archive.
+
+53. zip
+Use: Compresses files (if installed).
+Example:
+zip notes.zip notes.txt: Makes a smaller zip file.
+
+54. unzip
+Use: Extracts zip files.
+Example:
+unzip notes.zip: Opens the zip and extracts its files.
+
+55. systemctl
+Use: Checks or manages system services on systemd systems.
+Example:
+systemctl status ssh: Checks whether the SSH service is running.
+
+56. journalctl
+Use: Reads systemd service logs.
+Example:
+journalctl -u ssh: Shows logs for the SSH service.
+
+57. apt
+Use: Installs and manages packages on Debian/Ubuntu.
+Example:
+sudo apt install nginx: Installs Nginx. Other Linux distributions use different package managers.
+
+58. yum
+Use: Installs packages on older RHEL/CentOS systems.
+Example:
+sudo yum install nginx: Installs Nginx on systems that use yum.
+
+59. dnf
+Use: Installs packages on Fedora and newer RHEL-family systems.
+Example:
+sudo dnf install nginx: Installs Nginx using dnf.
+
+60. kill
+Use: Sends a signal to a process.
+Example:
+kill 1234: Asks process ID 1234 to stop. Use the correct PID.
+
+61. killall
+Use: Sends a signal to processes by name.
+Example:
+killall firefox: Stops processes named firefox. Be careful if multiple are running.
+
+62. jobs
+Use: Shows jobs running in the current terminal.
+Example:
+jobs: Shows commands you sent to the background.
+
+63. &
+Use: Runs a command in the background.
+Example:
+sleep 60 &: Starts the command and gives you the terminal prompt back.
+
+64. history | grep
+Use: Searches your command history.
+Example:
+history | grep ssh: Finds previous commands containing ssh.
+
+65. env
+Use: Displays environment variables.
+Example:
+env: Shows settings available to programs.
+
+66. export
+Use: Sets an environment variable for the current shell and child processes.
+Example:
+export APP_ENV=dev: Sets APP_ENV to dev in this terminal session.
+
+67. which
+Use: Shows the path of a command.
+Example:
+which python3: Shows where python3 is installed.
+
+68. type
+Use: Explains how the shell interprets a command.
+Example:
+type cd: Tells you what kind of command cd is.
+
+69. alias
+Use: Creates a shortcut for a command.
+Example:
+alias ll='ls -l': Lets you type ll instead of ls -l.
+
+70. diff
+Use: Compares two files line by line.
+Example:
+diff old.txt new.txt: Shows what changed between two files.
+
+USEFUL SHORTCUTS
+- Tab: Auto-completes file and command names.
+- Up Arrow: Shows the previous command.
+- Ctrl+C: Stops the current foreground command.
+- Ctrl+L: Clears the terminal screen.
+- Ctrl+D: Sends end-of-input; in a shell it can log you out.
+- q: Quits many viewers such as less and man.
+
+IMPORTANT SAFETY TIPS
+- Be extra careful with rm, rm -r, chmod, chown and sudo.
+- Run pwd and ls before deleting or changing files.
+- Do not copy commands from the internet without understanding them.
+- Never run a command with sudo unless you trust and understand it.
+- Examples use sample names and IP addresses; replace them with your own values.
+
+END OF GUIDE
